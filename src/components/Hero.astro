@@ -1,0 +1,99 @@
+---
+import { texts, type Lang } from "../utils/i18n";
+import { EMAIL } from "../utils/links";
+import Hammock from "./illustrations/Hammock.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = texts[Astro.props.lang].hero;
+---
+
+<section id="top" class="wrap">
+  <div class="copy">
+    <p class="greeting">{t.greeting}</p>
+    <h1>{t.title} <span>{t.titleAccent}</span></h1>
+    <p class="description">{t.description}</p>
+    <div class="actions">
+      <a class="btn" href={`mailto:${EMAIL}`}>{t.email}</a>
+      <a class="text-link" href="#work">{t.work}</a>
+    </div>
+  </div>
+  <div class="art">
+    <Hammock label={t.illustration} />
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px 40px;
+    padding: 36px 28px 72px;
+  }
+
+  .copy {
+    flex: 1 1 400px;
+    min-width: 0;
+  }
+
+  .art {
+    flex: 1 1 480px;
+    min-width: 0;
+  }
+
+  .greeting {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--title);
+    font-weight: 800;
+    font-size: clamp(44px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  h1 span {
+    color: var(--b);
+  }
+
+  .description {
+    max-width: 30em;
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: 19px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    margin-top: 32px;
+  }
+
+  .actions .text-link {
+    padding: 12px 0;
+  }
+
+  .btn {
+    padding: 15px 28px;
+    border-radius: 12px;
+    background: var(--b);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    color: #fff;
+    filter: brightness(0.88);
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+import { cvFiles, texts, type Lang } from "../utils/i18n";
+import Portrait from "./illustrations/Portrait.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = texts[lang].about;
+---
+
+<section id="about" class="wrap">
+  <div class="art">
+    <Portrait label={t.illustration} />
+  </div>
+  <div class="copy">
+    <h2 class="section-title">{t.title}</h2>
+    <p>{t.text}</p>
+    <dl>
+      {
+        t.skills.map(({ area, items }) => (
+          <>
+            <dt>{area}</dt>
+            <dd>{items}</dd>
+          </>
+        ))
+      }
+    </dl>
+    <a class="text-link cv" href={cvFiles[lang]} download>{t.cv}</a>
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px 64px;
+    padding: 48px 28px 96px;
+  }
+
+  .art {
+    flex: 1 1 300px;
+    min-width: 0;
+    max-width: 440px;
+  }
+
+  .copy {
+    flex: 1 1 440px;
+    min-width: 0;
+  }
+
+  p {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 19px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 24px;
+    margin: 28px 0 0;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .cv {
+    display: inline-block;
+    margin-top: 22px;
+  }
+</style>

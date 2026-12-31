@@ -1,36 +1,115 @@
 {
-    "info-page": {
-        "title": "Portfolio de Brian Rico - Desarrollador y Programador web actualmente como Freelance",
-        "description": "Contrata a Brian para crear tu aplicacion web. Desarrollador Web especializado en crear software sostenible, escalable con una increible experiencia de usuario."
+  "meta": {
+    "title": "Brian Rico, desarrollador full-stack",
+    "description": "Desarrollador full-stack de Nicaragua con más de 4 años de experiencia. Creo apps web y móviles de principio a fin, desde la primera llamada hasta el soporte."
+  },
+  "nav": {
+    "label": "Principal",
+    "work": "Proyectos",
+    "experience": "Experiencia",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "switchText": "EN",
+    "switchLabel": "View in English"
+  },
+  "hero": {
+    "greeting": "Hola, soy Brian, de Nicaragua.",
+    "title": "Creo apps web y móviles,",
+    "titleAccent": "de principio a fin.",
+    "description": "Desarrollador full-stack con más de 4 años de experiencia. Hablo con el cliente, diseño la solución, escribo el código y la mantengo funcionando después del lanzamiento.",
+    "email": "Escríbeme",
+    "work": "Ver mis proyectos",
+    "illustration": "Dibujo de Brian con lentes y polo negro, trabajando con su laptop en una hamaca azul, con un volcán detrás"
+  },
+  "work": {
+    "title": "Proyectos destacados",
+    "intro": "Desarrollé y desplegué todos estos proyectos, desde la interfaz hasta el servidor.",
+    "taxi": {
+      "name": "TaxiBargain",
+      "summary": "App para pedir viajes de un servicio de taxi en San Juan, Puerto Rico. Los pasajeros piden un viaje y lo siguen en vivo. Los conductores se postulan y toman viajes en la misma app.",
+      "role": "Desarrollé y lancé todo: la app móvil, el backend y un sitio web en español e inglés que calcula la tarifa con la ruta real de Google Maps.",
+      "stack": "React Native, NestJS, TypeORM, PostgreSQL, Astro",
+      "appStore": "App Store",
+      "website": "Sitio web"
     },
-    "navbar": {
-        "exp": "Experiencia",
-        "project": "proyectos",
-        "tech": "Tecnologías",
-        "thx": "Gracias"
+    "dolphin": {
+      "name": "Dolphin Media",
+      "summary": "Gestión de proyectos para una agencia de medios: tareas, tickets, equipos, clientes y servidores en un solo lugar. Las reuniones se sincronizan con Google Calendar.",
+      "stack": "Next.js, NestJS, PostgreSQL"
     },
-    "hero": {
-        "title": "¡Hola!, soy",
-        "name": "Brian Rico",
-        "chip": "Listo para trabajar",
-        "desc1": "Freelance. Desarrollador FullStack ✨.",
-        "desc2": " Diseñador de Interfaz de Usuario (UI/UX) ",
-        "desc3": "De Chinandega,",
-        "desc4": " Nicaragua. ",
-        "desc5": "Me especializo en crear sitios web y aplicaciones únicas, fáciles de mantener y escalar."
+    "hersis": {
+      "name": "Hersis",
+      "summary": "Punto de venta e inventario para una farmacia. El personal vende escaneando productos y cada mañana el sistema avisa si hay poco stock o productos por vencer.",
+      "stack": "Next.js, NestJS, PostgreSQL"
     },
-    "exp-section": {
-        "title": "Experiencia Laboral"
-    },
-    "project-section": {
-        "title": "Proyectos",
-        "btn": "Visita el Proyecto!"
-    },
-    "tech-section": {
-        "title": "Tecnologías"
-    },
-    "thx-section": {
-        "title": "Gracias por visitar mi portafolio"
+    "pathways": {
+      "name": "Pathways to Prosperity",
+      "summary": "Sitio web de una organización sin fines de lucro del norte de Nicaragua: programas, historias de éxito, donaciones y formularios para quienes quieren ayudar.",
+      "stack": "Next.js, Tailwind CSS, Resend"
     }
-    
+  },
+  "process": {
+    "title": "Así trabajo un proyecto",
+    "talk": {
+      "title": "Conversamos",
+      "text": "Me cuentas qué no funciona y quién va a usar el producto."
+    },
+    "design": {
+      "title": "Lo diseño",
+      "text": "Primero las pantallas y el alcance, para estar de acuerdo antes de programar."
+    },
+    "build": {
+      "title": "Lo desarrollo",
+      "text": "Web, móvil y la API que los conecta, con avances que puedes ver."
+    },
+    "ship": {
+      "title": "Lo publico",
+      "text": "Lo pongo en línea o en las tiendas de apps, y sigo contigo para darle soporte."
+    }
+  },
+  "experience": {
+    "title": "Experiencia",
+    "jobs": [
+      {
+        "company": "Fort Creek Technologies",
+        "dates": "Oct 2025 – hoy",
+        "current": true,
+        "text": "Desarrollador full-stack en una plataforma de monitoreo de alarmas en tiempo real: pantallas para operadores en React, un editor visual de flujos y servicios en Go."
+      },
+      {
+        "company": "Freelance",
+        "dates": "Ene – dic 2025",
+        "current": false,
+        "text": "Más de 10 proyectos web y móviles, desde la primera llamada con el cliente hasta el soporte."
+      },
+      {
+        "company": "Publicidad Nicaragua",
+        "dates": "Jul – dic 2024",
+        "current": false,
+        "text": "Lideré el equipo de desarrollo y sus publicaciones en App Store y Play Store."
+      },
+      {
+        "company": "León 2000 IMF",
+        "dates": "May 2022 – jun 2024",
+        "current": false,
+        "text": "Desarrollé la plataforma web y la app móvil que la empresa usaba para documentos y tareas."
+      }
+    ]
+  },
+  "about": {
+    "title": "Sobre mí",
+    "text": "Soy ingeniero en Sistemas de Información, graduado de la UNAN-León, y trabajo en remoto desde Chinandega, Nicaragua. Me gustan los proyectos donde puedo encargarme tanto de la interfaz como de la lógica que hay detrás. Mi idioma nativo es el español y también trabajo en inglés.",
+    "skills": [
+      { "area": "Web", "items": "React, Next.js, Angular, TypeScript, Tailwind CSS" },
+      { "area": "Móvil", "items": "React Native, Expo, Flutter" },
+      { "area": "Backend", "items": "NestJS, Node.js, Python, Go, TypeORM, PostgreSQL, MongoDB" },
+      { "area": "Herramientas", "items": "Docker, AWS S3, Firebase, GitHub, GitLab, Figma" }
+    ],
+    "cv": "Descargar mi CV",
+    "illustration": "Dibujo de Brian con pelo oscuro hacia atrás, lentes finos y polo negro, con un vaso de café"
+  },
+  "contact": {
+    "title": "¿Tienes algo que construir? Escríbeme.",
+    "location": "Brian Rico, Chinandega, Nicaragua"
+  }
 }

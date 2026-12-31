@@ -1,19 +1,77 @@
 ---
-import ExperienceItems from "./ExperienceItems.astro"
-import { experiencieEs, experiencieEn } from "./data/Experiencie"
+import { texts, type Lang } from "../utils/i18n";
 
+interface Props {
+  lang: Lang;
+}
 
-const { lenguage } = Astro.props
-
-const EXPERIENCES = lenguage === 'es' ? experiencieEs : experiencieEn
-
+const t = texts[Astro.props.lang].experience;
 ---
 
-<ol class="border-s border-gray-200 ml-4">                  
+<section id="experience" class="wrap">
+  <h2 class="section-title">{t.title}</h2>
+  <ul role="list">
     {
-        EXPERIENCES.map(experiencie => (
-            <ExperienceItems {...experiencie} lenguage={lenguage} />
-        ))
-    } 
-</ol>
+      t.jobs.map(({ company, dates, current, text }) => (
+        <li>
+          <div class="heading">
+            <h3>{company}</h3>
+            <span class:list={["dates", { current }]}>{dates}</span>
+          </div>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
 
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+    padding: 88px 28px 64px;
+  }
+
+  h2 {
+    flex: 1 1 260px;
+  }
+
+  ul {
+    display: flex;
+    flex: 999 1 560px;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 20px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .dates {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .current {
+    color: var(--b);
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--muted);
+  }
+</style>
