@@ -1,36 +1,115 @@
 {
-    "info-page": {
-        "title": "Brian Rico's Portfolio - Web Developer and Programmer currently as Freelance",
-        "description": "Hire Brian to create your web application. Web Developer specialized in creating sustainable, scalable software with an incredible user experience."
+  "meta": {
+    "title": "Brian Rico, full-stack developer",
+    "description": "Full-stack developer from Nicaragua with 4+ years of experience. I build web and mobile apps end to end, from the first client call to support after launch."
+  },
+  "nav": {
+    "label": "Main",
+    "work": "Work",
+    "experience": "Experience",
+    "about": "About",
+    "contact": "Contact",
+    "switchText": "ES",
+    "switchLabel": "Ver en español"
+  },
+  "hero": {
+    "greeting": "Hi, I’m Brian, from Nicaragua.",
+    "title": "I build web and mobile apps,",
+    "titleAccent": "end to end.",
+    "description": "Full-stack developer with 4+ years of experience. I talk to the client, design the solution, write the code and keep it running after launch.",
+    "email": "Email me",
+    "work": "See my work",
+    "illustration": "Line drawing of Brian working on his laptop in a blue hammock, wearing glasses and a black polo shirt, with a volcano behind him"
+  },
+  "work": {
+    "title": "Selected work",
+    "intro": "I built and deployed every project here, from the interface to the server.",
+    "taxi": {
+      "name": "TaxiBargain",
+      "summary": "A ride-hailing app for a taxi service in San Juan, Puerto Rico. Riders request a trip and follow it live. Drivers apply and take rides in the same app.",
+      "role": "I built and launched all of it: the mobile app, the backend, and a website in Spanish and English that estimates fares from the real route on Google Maps.",
+      "stack": "React Native, NestJS, TypeORM, PostgreSQL, Astro",
+      "appStore": "App Store",
+      "website": "Website"
     },
-    "navbar": {
-        "exp": "Experience",
-        "project": "projects",
-        "tech": "Technologies",
-        "thx": "Thanks"
+    "dolphin": {
+      "name": "Dolphin Media",
+      "summary": "Project management for a media agency: tasks, tickets, teams, clients and servers in one place. Meetings sync with Google Calendar.",
+      "stack": "Next.js, NestJS, PostgreSQL"
     },
-    "hero": {
-        "title": "Hello!, I'm",
-        "name": "Brian Rico",
-        "chip": "Ready to work",
-        "desc1": "Freelance. FullStack Developer ✨.",
-        "desc2": " User Interface Designer (UI/UX) ",
-        "desc3": "From Chinandega,",
-        "desc4": " Nicaragua. ",
-        "desc5": "I specialize in creating unique, easy-to-maintain and scalable websites and applications."
+    "hersis": {
+      "name": "Hersis",
+      "summary": "Point of sale and inventory for a pharmacy. Staff scan products to sell, and the system warns them about low stock and expiry dates every morning.",
+      "stack": "Next.js, NestJS, PostgreSQL"
     },
-    "exp-section": {
-        "title": "Work Experience"
-    },
-    "project-section": {
-        "title": "Projects",
-        "btn": "Visit the Project!"
-    },
-    "tech-section": {
-        "title": "Technologies"
-    },
-    "thx-section": {
-        "title": "Thank you for visiting my portfolio"
+    "pathways": {
+      "name": "Pathways to Prosperity",
+      "summary": "Website for a nonprofit working in northern Nicaragua: programs, success stories, donations, and forms for people who want to help.",
+      "stack": "Next.js, Tailwind CSS, Resend"
     }
-    
+  },
+  "process": {
+    "title": "How a project goes",
+    "talk": {
+      "title": "We talk",
+      "text": "You tell me what isn’t working and who will use the product."
+    },
+    "design": {
+      "title": "I design it",
+      "text": "Screens and scope first, so we agree before I write code."
+    },
+    "build": {
+      "title": "I build it",
+      "text": "Web, mobile and the API behind them, with progress you can see."
+    },
+    "ship": {
+      "title": "It ships",
+      "text": "I put it online or in the app stores, and stay for support."
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "jobs": [
+      {
+        "company": "Fort Creek Technologies",
+        "dates": "Oct 2025 – now",
+        "current": true,
+        "text": "Full-stack developer on a real-time alarm monitoring platform: operator screens in React, a visual flow editor and services in Go."
+      },
+      {
+        "company": "Freelance",
+        "dates": "Jan – Dec 2025",
+        "current": false,
+        "text": "More than 10 web and mobile projects, from the first client call to support."
+      },
+      {
+        "company": "Publicidad Nicaragua",
+        "dates": "Jul – Dec 2024",
+        "current": false,
+        "text": "Led the development team and its App Store and Play Store releases."
+      },
+      {
+        "company": "León 2000 IMF",
+        "dates": "May 2022 – Jun 2024",
+        "current": false,
+        "text": "Built the web platform and mobile app the company used for documents and tasks."
+      }
+    ]
+  },
+  "about": {
+    "title": "About me",
+    "text": "I have a degree in Information Systems Engineering from UNAN-León and work remotely from Chinandega, Nicaragua. I like projects where I can handle both the interface and the logic behind it. Spanish is my first language and I work in English too.",
+    "skills": [
+      { "area": "Web", "items": "React, Next.js, Angular, TypeScript, Tailwind CSS" },
+      { "area": "Mobile", "items": "React Native, Expo, Flutter" },
+      { "area": "Backend", "items": "NestJS, Node.js, Python, Go, TypeORM, PostgreSQL, MongoDB" },
+      { "area": "Tools", "items": "Docker, AWS S3, Firebase, GitHub, GitLab, Figma" }
+    ],
+    "cv": "Download my CV",
+    "illustration": "Line drawing of Brian with dark swept-back hair, thin glasses and a black polo shirt, holding a cup of coffee"
+  },
+  "contact": {
+    "title": "Have something to build? Write to me.",
+    "location": "Brian Rico, Chinandega, Nicaragua"
+  }
 }

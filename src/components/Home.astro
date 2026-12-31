@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import type { Lang } from "../utils/i18n";
+import About from "./About.astro";
+import Contact from "./Contact.astro";
+import Experience from "./Experience.astro";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import Process from "./Process.astro";
+import Work from "./Work.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<Layout lang={lang}>
+  <Header lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <Work lang={lang} />
+    <Process lang={lang} />
+    <Experience lang={lang} />
+    <About lang={lang} />
+  </main>
+  <Contact lang={lang} />
+</Layout>

@@ -1,0 +1,65 @@
+---
+import { paths, texts, type Lang } from "../utils/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = texts[lang].nav;
+const other: Lang = lang === "en" ? "es" : "en";
+---
+
+<header class="wrap">
+  <a class="logo" href="#top">Brian Rico<span>.</span></a>
+  <nav aria-label={t.label}>
+    <a href="#work">{t.work}</a>
+    <a href="#experience">{t.experience}</a>
+    <a href="#about">{t.about}</a>
+    <a href="#contact">{t.contact}</a>
+    <a class="switch" href={paths[other]} lang={other} hreflang={other} aria-label={t.switchLabel}>{t.switchText}</a>
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding: 24px 28px;
+  }
+
+  .logo {
+    padding: 6px 0;
+    font-family: var(--title);
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: var(--b);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 clamp(14px, 2.4vw, 28px);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  nav a {
+    padding: 10px 0;
+    text-decoration: none;
+  }
+
+  nav .switch {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

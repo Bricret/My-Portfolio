@@ -1,84 +1,48 @@
 ---
-import "@fontsource-variable/onest";
-import Footer from "../components/Footer.astro";
-import { Header } from "../components/React/UI/Header";
+import "@fontsource-variable/bricolage-grotesque/opsz.css";
+import "@fontsource-variable/figtree/wght.css";
+import titleFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url";
+import textFont from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+import { paths, texts, type Lang } from "../utils/i18n";
 
 interface Props {
-  title: string;
-  descripcion: string;
-  lenguage: string;
+  lang: Lang;
 }
 
-const { descripcion, title, lenguage } = Astro.props;
+const { lang } = Astro.props;
+const { title, description } = texts[lang].meta;
+const url = (path: string) => new URL(path, Astro.site).href;
+const image = url(`/og-${lang}.png`);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="description" content={descripcion} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(paths[lang])} />
+    <link rel="alternate" hreflang="en" href={url(paths.en)} />
+    <link rel="alternate" hreflang="es" href={url(paths.es)} />
+    <link rel="alternate" hreflang="x-default" href={url(paths.en)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Brian Rico" />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "es_NI"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(paths[lang])} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={texts[lang].hero.illustration} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <Header lenguage={lenguage} client:visible />
     <slot />
-    <Footer lenguage={lenguage} />
   </body>
 </html>
-<style is:global>
-  :root {
-    color-scheme: light dark;
-  }
-  html {
-    font-family: "Onest Variable", system-ui, sans-serif;
-    scroll-behavior: smooth;
-  }
-  body {
-    background-color: #0a0a0a;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #ff0000;
-    border-radius: 50px;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #ff0000;
-    border-radius: 10px;
-    border: 20px solid red;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #555;
-  }
-  * {
-    scrollbar-width: thin;
-    scrollbar-color:  #555 transparent;
-  }
-
-  
-  body {
-    -ms-overflow-style: none; 
-  }
-
-  body::-webkit-scrollbar {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    body {
-      scroll-behavior: auto;
-    }
-  }
-</style>

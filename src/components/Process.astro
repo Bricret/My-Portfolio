@@ -1,0 +1,67 @@
+---
+import { texts, type Lang } from "../utils/i18n";
+import StepBuild from "./illustrations/StepBuild.astro";
+import StepDesign from "./illustrations/StepDesign.astro";
+import StepShip from "./illustrations/StepShip.astro";
+import StepTalk from "./illustrations/StepTalk.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = texts[Astro.props.lang].process;
+const steps = [
+  { ...t.talk, Icon: StepTalk },
+  { ...t.design, Icon: StepDesign },
+  { ...t.build, Icon: StepBuild },
+  { ...t.ship, Icon: StepShip },
+];
+---
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">{t.title}</h2>
+    <ol role="list">
+      {
+        steps.map(({ title, text, Icon }) => (
+          <li>
+            <Icon />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .wrap {
+    padding: 76px 28px;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 36px 32px;
+    margin: 44px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h3 {
+    margin: 14px 0 6px;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #c9cfdc;
+  }
+</style>
